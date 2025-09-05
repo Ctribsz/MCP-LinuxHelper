@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "patterns": [
+        "unable to locate package",
+        "has no installation candidate"
+      ],
+      "causes": [
+        "Outdated apt indexes",
+        "Missing Universe repo",
+        "Wrong codename/EOL"
+      ],
+      "checks": [
+        "grep -v '^#' /etc/apt/sources.list",
+        "apt-cache policy <pkg>"
+      ],
+      "commands": [
+        "sudo apt update",
+        "sudo add-apt-repository universe",
+        "apt-cache madison <pkg>"
+      ]
+    },
+    {
+      "patterns": [
+        "no match for argument"
+      ],
+      "causes": [
+        "Repo disabled or metadata stale (dnf)"
+      ],
+      "checks": [
+        "dnf repolist",
+        "dnf search <pkg>"
+      ],
+      "commands": [
+        "sudo dnf makecache -y",
+        "dnf info <pkg>"
+      ]
+    }
+  ]
+}

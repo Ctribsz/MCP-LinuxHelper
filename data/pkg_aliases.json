@@ -1,0 +1,14 @@
+{
+  "node": {
+    "apt": "nodejs",
+    "dnf": "nodejs",
+    "pacman": "nodejs",
+    "zypper": "nodejs20"
+  },
+  "python": {
+    "apt": "python3",
+    "dnf": "python3",
+    "pacman": "python",
+    "zypper": "python3"
+  }
+}
